@@ -13,9 +13,10 @@ int main() {
     staff.push_back(new PartTimeEmployee("Ben", 102, 15, 80));
     staff.push_back(new Freelancer("Cara", 103, 500, 3));
 
-    for (Employee* e : staff) //this is polymorphism, the base class pointer employee* is pointing to derived class objects and calling the display function
-        e->display();
+    for (size_t i = 0; i < staff.size(); i++) {
+    	staff[i]->display();
+	}
 
-    for (Employee* e : staff) // works cuz the destructor is virtual
-        delete e;
-}
+    for (size_t i = 0; i < staff.size(); i++)
+    	delete staff[i];
+	}
